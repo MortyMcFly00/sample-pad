@@ -1,6 +1,9 @@
+import SoundButton from "./components/SoundButton.jsx";
+import sounds from "./data/sounds.js";
+
 function App() {
-  const playSound = () => {
-    const audio = new Audio("/audio/dream-chimes.mp3");
+  const playSound = (file) => {
+    const audio = new Audio(`/audio/${file}`);
     audio.play();
   };
   return (
@@ -9,8 +12,17 @@ function App() {
      }}>
       <h1>Sample Pad</h1>
 
-      <button onClick={playSound}>Play Test Sound</button>
-      </main>);
+      <div style={{ display: "flex", gap: "1rem" }}>
+        {sounds.map((sound) => (
+          <SoundButton
+            key={sound.id}
+            name={sound.name}
+            onPlay={() => playSound(sound.file)}
+          />
+        ))}
+      </div>
+    </main>
+  );
 }
 
 export default App;
